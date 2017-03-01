@@ -3,27 +3,28 @@
 ```
 {
     "timestamp":     [Date],     // <-- Javascript Date instance
-    "event":         [String]    // <-- motionchange|geofence|heartbeat
+    "event":         [String],   // <-- motionchange|geofence|heartbeat|providerchange
     "is_moving":     [Boolean],  // <-- The motion-state when location was recorded.
-    "is_heartbeat"   [Boolean],  // <-- If this location was recorded during heartbeat-mode
     "uuid":          [String],   // <-- Universally unique identifier
+    "odometer":      [Float],    // <-- Meters
+    "mock":          [Boolean],  // <-- Present only when location came from a Mock provider
     "coords": {
         "latitude":  [Float],
         "longitude": [Float],
-        "accuracy":  [Float],
-        "speed":     [Float],
-        "heading":   [Float],
-        "altitude":  [Float]
+        "accuracy":  [Float],   // <-- Meters
+        "speed":     [Float],   // <-- Meters; -1 when no valid value,
+        "heading":   [Float],   // <-- Degrees 0-360; -1 when no valid value
+        "altitude":  [Float],   // <-- Meters
+        "altitude_accuracy: [Float], // <-- Meters; -1 when no valid value
     },
     "activity": {               
-        "type": [still|on_foot|walking|running|in_vehicle|on_bicycle],
-        "confidence": [0-100%]
+        "type": [String],       // <-- still|on_foot|walking|running|in_vehicle|on_bicycle|unknown,
+        "confidence": [Integer] // <-- 0-100%
     },
     "battery": {
-        "level": [Float],
+        "level": [Float]        // <-- 1=full; 0=empty
         "is_charging": [Boolean]
-    },
-    "odometer": [Float/meters]
+    }
 }
 ```
 
@@ -34,35 +35,42 @@ The location-data schema POSTed to your server takes the following form:
 ```
 {
     "location": {
+        "timestamp":     [String],   // <-- ISO-8601
+        "event":         [String],   // <-- motionchange|geofence|heartbeat|providerchange
+        "is_moving":     [Boolean],  // <-- The motion-state when location was recorded.
+        "uuid":          [String],   // <-- Universally unique identifier
+        "odometer":      [Float],    // <-- Meters
+        "mock":          [Boolean],  // <-- Present only when location came from a Mock provider
         "coords": {
             "latitude":   [Float],
-            "longitude":  [Float]
-            "accuracy":   [Float]
-            "speed":      [Float],
-            "heading":    [Float],
-            "altitude":   [Float]
+            "longitude":  [Float],
+            "accuracy":  [Float],   // <-- Meters
+            "speed":     [Float],   // <-- Meters; -1 when no valid value,
+            "heading":   [Float],   // <-- Degrees 0-360; -1 when no valid value
+            "altitude":  [Float],   // <-- Meters
+            "altitude_accuracy: [Float], // <-- Meters; -1 when no valid value
         },
         "extras": {   // <-- optional extras.  @see #getCurrentPosition for details
             "foo": "bar"
         },
         "activity": {
-            "type": [still|on_foot|walking|running|in_vehicle|on_bicycle],
-            "confidence": [0-100%]
+            "type": [still|on_foot|walking|running|in_vehicle|on_bicycle|unknown],
+            "confidence": [Integer] <-- 0-100%
         },
         "geofence": {  // <-- Present only if a geofence was triggered at this location
             "identifier": [String],
             "action": [String ENTER|EXIT]            
         },
         "battery": {
-            "level": [Float],
+            "level": [Float/0-1],
             "is_charging": [Boolean]
         },
-        "timestamp": [ISO-8601 UTC], // eg:  "2015-05-05T04:31:54.123Z"
-        "uuid":      [String],       // <-- Universally unique identifier
-        "event"      [String],       // <-- motionchange|geofence|heartbeat
-        "is_moving": [Boolean],      // <-- The motion-state when location was recorded (@deprecated; use #event)
-        "is_heartbeat: [Boolean],    // <-- If this location was recorded during heartbeat mode.
-        "odometer": [Float/meters]
+        "provider": { //<-- Present only with providerchange event
+            "enabled": [Boolean],
+            "gps": [Boolean],
+            "network": [Boolean],
+            "status": [Integer]
+        }
     }
 }
 ```
