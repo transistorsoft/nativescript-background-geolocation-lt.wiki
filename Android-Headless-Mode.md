@@ -43,3 +43,7 @@ if (application.android) {
 }
 application.run({ moduleName: 'app-root' });
 ```
+
+### Step 3:  Try!
+- Terminate your Android app.
+- Observe console messages from your registered Headless-task.
