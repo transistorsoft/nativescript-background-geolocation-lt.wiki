@@ -25,7 +25,7 @@ export class HelloWorldModel extends Observable {
 
 In your application's **`app.ts`** file, register your Javascript *Headless Task*:
 
-📂 **`app.ts`**
+📂 **`app/app.ts`**
 
 ```javascript
 import * as application from 'application';
