@@ -1,14 +1,12 @@
-Welcome to the nativescript-background-geolocation-lt wiki!
-
-- ### [Installation](wiki/Installation)
-  - [PhoneGap Build](wiki/PhoneGap-Build-Installation)
-- ### [License Validation Failure](License-Validation-Failure)
 - ### [Philosophy of Operation](wiki/Philosophy-of-Operation)
-- ### [Android Headless Mode](Android-Headless-Mode)
+- ### [Location Data Schema](wiki/Location-Data-Schema)
 - ### [Geofence Features](wiki/Geofence-Features)
-- ### [Location Data Schema](Location-Data-Schema)
+- ### [Headless JS](wiki/Android-Headless-Mode)
 - ### [Debugging](wiki/Debugging)
+  - [Solving Android Gradle Conflicts](wiki/Solving-Android-Gradle-Conflicts)
+  - [Error Codes](wiki/Error-Codes)
   - [Debug Sounds](wiki/Debug-Sounds)
-  - [Error Codes](Location-Error-Codes)
   - [iOS Network Reachability](wiki/Network-Reachability)
-  - [HELP &mdash; It doesn't work](wiki/Help-it-Doesn't-Work!!)  
+
+
+
