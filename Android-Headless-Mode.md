@@ -38,6 +38,38 @@ if (application.android) {
   BackgroundGeolocation.registerHeadlessTask((event, completionHandler) => {
     console.log('[My BackgroundGeolocation Headless Task]', event.name, event.params);
     // Do stuff.
+    switch (event.name) {
+      case 'boot':
+        // handle boot event
+        break;
+      case 'terminate':
+        // handle terminate event
+        break;
+      case 'location':
+        // handle location event
+        break;
+      case 'motionchange':
+         // handle motionchange event
+         break;
+      case 'geofence':
+         // handle geofence event
+         break;
+      case 'heartbeat':
+         // handle heartbeat event
+         break;
+      case 'providerchange':
+         // handle providerchange event
+         break;
+      case 'activitychange':
+         // handle activitychange event
+         break;
+      case 'http':
+         // handle http event
+         break;
+      case 'schedule':
+         // handle schedule event
+         break;
+    }
     completionHandler();  // <-- signal completion of your HeadlessTask
   });
 }
